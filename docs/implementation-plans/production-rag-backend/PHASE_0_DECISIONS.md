@@ -1,0 +1,29 @@
+# Phase 0 Decisions
+
+**Gate:** T1 — storage, chunking, conflict, and failure policy
+**Status:** Reviewed; no material blocker found
+**Scope:** Fixed `round1` contract. Uploads, additional formats, multi-user ingestion, and tenant authentication remain later work.
+
+## Decisions
+
+1. **Persistence:** Use versioned SQLite under configured `DATA_DIR` (default `.store`), with stdlib SQLite. The v1 schema has `schema_meta`, `documents`, `document_groups`, and `chunks`. A document revision and its validated chunks publish in one transaction. Presence of a committed `documents` row means the revision is complete; there is no separate status field. Keep the prior complete revision if replacement fails. Refuse incompatible/corrupt stores; never auto-delete or recreate them.
+2. **ACL storage:** `document_groups` is the canonical document-scoped ACL relation, including an explicit `public` group row where applicable. A missing or invalid ACL denies access. Resolve caller groups through the fixed fixture identity map and apply ACL and optional type filters before scoring, top-k, or answer context construction.
+3. **Chunking and identity:** Start with paragraph/sentence-aware chunks near 800 characters and about 120 characters overlap. Preserve offsets into prepared text and section labels. Use deterministic IDs derived from document ID, revision, ordinal, chunker version, and content fingerprint. Keep the current no-prefix embedding input choice explicit in the vector-producing configuration.
+4. **Skip and retry after failed ingestion:** Hash source bytes and compare the complete fingerprint, including source digest, title/type/groups, text-preparation version, chunk settings, explicit prefix choice/template version, model, dimension, and other vector-affecting settings. Skip only a complete document whose stored metadata and vectors validate. Do not persist extracted text as a staging checkpoint: on retry, reread and re-prepare the failed document; unchanged complete documents are skipped. This is acceptable for the fixed text corpus; expensive future parsers may need separately approved staging.
+5. **Writer behavior:** Allow one ingestion process at a time using a cross-platform OS advisory lock, acquired before opening or mutating the ingest database and held through ingestion. Fail fast with exit code 1 on contention. Process termination releases the lock. The service remains stopped during ingestion as required by the README workflow.
+6. **Retrieval and answers:** Compute cosine similarity only over ACL-allowed, type-filtered chunks. Sort by descending score and break exact ties by `(doc_id, revision, chunk_id)`. The proposed internal `answering.py` module uses the same authorized retrieval path, caps combined model content at 6,000 characters, and accepts only exact quotes tied to call-local source IDs; citations come from the server-side mapping. Do not adjudicate conflicting documents. Return both exact quotes/citations only when both sources are authorized, retrieved, and fit the context budget; otherwise make no claim that the conflict was resolved.
+7. **Provider behavior:** Retry only eligible 429/503 responses, at most once, and honor `Retry-After` only when it fits the total deadline. Do not retry 400/401. Treat malformed 200 responses as immediate protocol failures without retry. This is a deliberate policy even though the simulator may classify a `bad_response` scenario as transient. Never expose raw provider bodies or credentials.
+8. **Health and failures:** `/health` remains liveness-only and independent of store, simulator, and identity availability. Protected routes and ingestion fail closed on missing/unreadable identity data or invalid storage; no anonymous fallback or partial document publication.
+9. **ACL integrity (approved during T2):** Store a SHA-256 digest of canonical, sorted ACL group names on each document revision and verify it before returning any matching chunk. This detects accidental or partial edits to ACL rows, including adding `public`. It is not protection against an actor who can edit both the ACL rows and digest. Ingestion must still validate every group against the fixture identity map.
+
+## Scope boundaries
+
+The current interface ingests the supplied UTF-8 text snapshot and supports Markdown/HTML-like flattening through the existing preparation helper. There is no established source-file byte-size limit; the 4,000-character embedding input and 6,000-character answer context limits are model/request limits, not upload limits. PDF, DOCX, binary extraction, HTTP uploads, concurrent multi-user uploads, durable extraction checkpoints, full-snapshot deletion reconciliation, and real identity integration are deferred.
+
+## Review and evidence
+
+- Reviewed by architecture, reliability, and security personas; all reported alignment with the plan and no material blocker.
+- Architecture review called out the bounded conflict behavior, explicit no-prefix fingerprint setting, and committed document-row readiness marker; these are recorded above.
+- Reliability review confirmed bounded retry, per-document atomic publication, matching-fingerprint skip behavior, single-writer scope, and liveness-only health are consistent with `CONTRACT.md`, `README.md`, and simulator behavior. Process contention and owner-death lock release are tested on this POSIX host; the Windows lock implementation remains unexecuted and requires cross-platform CI verification.
+- Security review confirmed fixture auth and group ACL choices; retain tests proving denied chunks never reach answer context and unknown identities cause no retrieval/model calls.
+- See [`SOLUTION_DESIGN.md`](SOLUTION_DESIGN.md), [`IMPLEMENTATION_TASKS.md`](IMPLEMENTATION_TASKS.md), [`TEST_STRATEGY.md`](TEST_STRATEGY.md), and repository `CONTRACT.md` / `README.md` for detailed constraints and acceptance evidence.

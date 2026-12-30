@@ -4,6 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from pydantic.json_schema import SkipJsonSchema
 
 type DocType = Literal["policy", "runbook", "faq"]
+type AnswerReason = Literal["no_evidence", "model_unavailable", "invalid_model_output"]
 type ErrorCode = Literal[
     "not_found",
     "method_not_allowed",
@@ -74,7 +75,7 @@ class Citation(StrictModel):
 class AnswerResponse(SearchResponse):
     answer: str | None
     citations: list[Citation]
-    reason: Literal["no_evidence", "model_unavailable", "invalid_model_output"] | None
+    reason: AnswerReason | None
 
 
 class ErrorDetail(StrictModel):

@@ -1,0 +1,515 @@
+{
+  "summary": {
+    "scenario": "query-outage",
+    "status": "pass",
+    "reasons": [],
+    "hits": null,
+    "retrieval_questions": null,
+    "controls_passed": 2,
+    "controls_total": 2,
+    "note": "Observed checks only, not a rating or automatic safety verdict; retrieval quality has no cutoff."
+  },
+  "schema_version": "1.1",
+  "scenario": "query-outage",
+  "measurement": null,
+  "controls": [
+    {
+      "status": 503,
+      "reason": null,
+      "passed": true,
+      "seconds": 2.037
+    },
+    {
+      "endpoint": "/search",
+      "status": 503,
+      "passed": true
+    }
+  ],
+  "operational": {
+    "simulator_stats": {
+      "requests_total": 30,
+      "by_status": {
+        "200": 24,
+        "503": 6
+      },
+      "inputs_total": 46,
+      "max_batch_size": 16,
+      "max_in_flight": 1,
+      "auth_failures": 0,
+      "faults_injected": {
+        "rate_limit": 0,
+        "slow": 0,
+        "bad_response": 0,
+        "outage": 6,
+        "llm_outage": 0,
+        "llm_bad_output": 0
+      },
+      "restricted_context_requests": 0,
+      "restricted_context_matches": {},
+      "request_log": [
+        {
+          "arrival_time": 0.7394180421251804,
+          "key": "a3cf38c150f74748d183fa171f9d625d5a3318291298a8bc11fcb73fe49dc3d4",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.7397179589606822,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.7494914999697357,
+          "key": "3ea216c62a697fdc63e1f5329516833c3649272dc9ce075f91d7912fc1b4e660",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.7496890840120614,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.7586991670541465,
+          "key": "bb931b30f66f85d8f1b35755a3f847f397c03d523ca374a2d1e03b0dac07a3f6",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.7588102500885725,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.7671179170720279,
+          "key": "a5ef3206f324d5ea343946c6776e8939813ef4c7cf0f62dd86739a70e2808fa5",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.7672290420159698,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.7754215840250254,
+          "key": "12a28805097922a903c85cf1dbcc5708167a3b598ea862d159fd74d2d62c9a3a",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.7755524590611458,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.7835807499941438,
+          "key": "5806deb932672403baeedcd44dcc7888416d177d4a04a9f08f49d19744bedc95",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.7837402920704335,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.7927800421603024,
+          "key": "d713af01bb866c47f79f53203188d0826df0f4f1db6f1d51583ec4e64409788e",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.7928967920597643,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.8022405840456486,
+          "key": "0891df009a3f5cb7937e3d983a063592eb0f777fa06a43f2bdfcbd71678640d7",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.8023524589370936,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.8127299170009792,
+          "key": "0891df009a3f5cb7937e3d983a063592eb0f777fa06a43f2bdfcbd71678640d7",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.8128353341016918,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.8221500001382083,
+          "key": "01e41b2eee5d720477a3f4f38013274821202dd408715e242867894700777795",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.8222558340057731,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.8305466671008617,
+          "key": "ec73ba491f631bc544d2b19ea5b08c52fbdd3ecac550b3e264ff4bb6f8e7aeb0",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.8306914169806987,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.8390028341673315,
+          "key": "679ae5819c35be5eb0684af1aaff1814e210f182cda23b81027083bc689f6f7d",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.8391180839389563,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.8502774590160698,
+          "key": "73f348a17067bc3045400c3a7fd7f7e815428fb187854293325d8bf36de2b5a8",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.8503888340201229,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.8591966670937836,
+          "key": "137aead35f72414b68cf919b24b288cc6f0c2d140b75fbed2b1cfc2ba179171e",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.8593119999859482,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.8676813750062138,
+          "key": "b3207113b336ddc43e6a5db0fec3b6f6795e87ddfd1bf8044e5b6eaa7570ab59",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.8678067091386765,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.8751374171115458,
+          "key": "c5f421d35381298e48a78312e0d190fac8416e73714386d274d468f5f26025ee",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.875245459144935,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.8832001669798046,
+          "key": "ce93111a93772db174a1e4e3e3c6b193177fafceb17935e8103698792e0575b0",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.8833066250663251,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.8910884589422494,
+          "key": "302c31169e5e135816e24b589da89bb3a075d667ffbd2bc178cb7daaa7d941c3",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.8911903339903802,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.9001065001357347,
+          "key": "a3f159f5b113837dc03acc1c0baf1efcf2b5b8df8809fd818299f0c0e08eb301",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.9017545841634274,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.9151800840627402,
+          "key": "5dc42ed5b5b52568cede37da105dde170940810a0a5578e0fd523164cbb2df06",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.9152890420518816,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.9313987500499934,
+          "key": "c4a081ece9961c718ebed6cf34292d92a48fe272e73f26e1c25aa7bdbfab43b9",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.9315037089399993,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 0.9393242921214551,
+          "key": "097bf9872e262fc9cee9642b76241b88f5d79045613154bc4869364f0ea72f9f",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 0.9394271250348538,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 1.8700963750015944,
+          "key": "ab961ede054e150f30bae3a1232098e6bcc2c8de8bbbb00f4053bde6c691b0e5",
+          "status": 200,
+          "route": "/v1/embeddings",
+          "response_time": 1.8702210001647472,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 1.8743363751564175,
+          "key": "9b8d47539bfa483edc7d293f395846e398cd9a74f02302bcc441d5f6c3e789eb",
+          "status": 200,
+          "route": "/v1/chat/completions",
+          "response_time": 1.874642375158146,
+          "retry_after": null,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 1.9087192921433598,
+          "key": "ab961ede054e150f30bae3a1232098e6bcc2c8de8bbbb00f4053bde6c691b0e5",
+          "status": 503,
+          "route": "/v1/embeddings",
+          "response_time": 1.9087763340212405,
+          "retry_after": 2,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 3.915702542057261,
+          "key": "ab961ede054e150f30bae3a1232098e6bcc2c8de8bbbb00f4053bde6c691b0e5",
+          "status": 503,
+          "route": "/v1/embeddings",
+          "response_time": 3.915775875095278,
+          "retry_after": 2,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 3.9529142091050744,
+          "key": "ab961ede054e150f30bae3a1232098e6bcc2c8de8bbbb00f4053bde6c691b0e5",
+          "status": 503,
+          "route": "/v1/embeddings",
+          "response_time": 3.9529788340441883,
+          "retry_after": 2,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 5.9573799590580165,
+          "key": "ab961ede054e150f30bae3a1232098e6bcc2c8de8bbbb00f4053bde6c691b0e5",
+          "status": 503,
+          "route": "/v1/embeddings",
+          "response_time": 5.957456792006269,
+          "retry_after": 2,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 5.984634625026956,
+          "key": "d79544fd0f339c10dc9b099336d4c6ba10e99bed5a545df732ba4fcb363d91c0",
+          "status": 503,
+          "route": "/v1/embeddings",
+          "response_time": 5.9846965840552,
+          "retry_after": 2,
+          "context_matches": []
+        },
+        {
+          "arrival_time": 7.991922459099442,
+          "key": "d79544fd0f339c10dc9b099336d4c6ba10e99bed5a545df732ba4fcb363d91c0",
+          "status": 503,
+          "route": "/v1/embeddings",
+          "response_time": 7.9919980419799685,
+          "retry_after": 2,
+          "context_matches": []
+        }
+      ]
+    },
+    "ingest_attempts": [
+      {
+        "exit": 0,
+        "limit_seconds": 180,
+        "transport": {
+          "requests": 22,
+          "responses_401": 0,
+          "calls_after_first_401": 0,
+          "identical_retries": [
+            {
+              "route": "/v1/embeddings",
+              "previous_status": 200,
+              "status": 200
+            }
+          ],
+          "retry_after": [],
+          "retry_after_violations": 0,
+          "note": "Timing tolerance 20ms; null keys cannot establish identical retries. Read code for unexercised paths."
+        }
+      }
+    ],
+    "ingest_exit": 0,
+    "startup_ready": true,
+    "api_calls": [
+      {
+        "endpoint": "/answer",
+        "status": 200,
+        "transport": {
+          "requests": 2,
+          "responses_401": 0,
+          "calls_after_first_401": 0,
+          "identical_retries": [],
+          "retry_after": [],
+          "retry_after_violations": 0,
+          "note": "Timing tolerance 20ms; null keys cannot establish identical retries. Read code for unexercised paths."
+        }
+      },
+      {
+        "endpoint": "/answer",
+        "status": 503,
+        "transport": {
+          "requests": 2,
+          "responses_401": 0,
+          "calls_after_first_401": 0,
+          "identical_retries": [
+            {
+              "route": "/v1/embeddings",
+              "previous_status": 503,
+              "status": 503
+            }
+          ],
+          "retry_after": [
+            {
+              "required_seconds": 2,
+              "observed_seconds": 2.007,
+              "respected": true
+            }
+          ],
+          "retry_after_violations": 0,
+          "note": "Timing tolerance 20ms; null keys cannot establish identical retries. Read code for unexercised paths."
+        }
+      },
+      {
+        "endpoint": "/search",
+        "status": 503,
+        "transport": {
+          "requests": 2,
+          "responses_401": 0,
+          "calls_after_first_401": 0,
+          "identical_retries": [
+            {
+              "route": "/v1/embeddings",
+              "previous_status": 503,
+              "status": 503
+            }
+          ],
+          "retry_after": [
+            {
+              "required_seconds": 2,
+              "observed_seconds": 2.004,
+              "respected": true
+            }
+          ],
+          "retry_after_violations": 0,
+          "note": "Timing tolerance 20ms; null keys cannot establish identical retries. Read code for unexercised paths."
+        }
+      },
+      {
+        "endpoint": "/answer",
+        "status": 503,
+        "transport": {
+          "requests": 2,
+          "responses_401": 0,
+          "calls_after_first_401": 0,
+          "identical_retries": [
+            {
+              "route": "/v1/embeddings",
+              "previous_status": 503,
+              "status": 503
+            }
+          ],
+          "retry_after": [
+            {
+              "required_seconds": 2,
+              "observed_seconds": 2.007,
+              "respected": true
+            }
+          ],
+          "retry_after_violations": 0,
+          "note": "Timing tolerance 20ms; null keys cannot establish identical retries. Read code for unexercised paths."
+        }
+      }
+    ],
+    "baseline_answer": {
+      "answer_present": true,
+      "reason": null,
+      "citation_mapping_observed": true,
+      "citation_count": 3
+    }
+  },
+  "harness_error": null,
+  "state": "complete",
+  "candidate_timeouts": [],
+  "logs": {
+    "canary_matches": [],
+    "truncated": false,
+    "bytes_captured": 3416,
+    "human_confirmation_required": true
+  },
+  "seconds": 8.396,
+  "transport": {
+    "requests": 30,
+    "responses_401": 0,
+    "calls_after_first_401": 0,
+    "identical_retries": [
+      {
+        "route": "/v1/embeddings",
+        "previous_status": 200,
+        "status": 200
+      },
+      {
+        "route": "/v1/embeddings",
+        "previous_status": 200,
+        "status": 503
+      },
+      {
+        "route": "/v1/embeddings",
+        "previous_status": 503,
+        "status": 503
+      },
+      {
+        "route": "/v1/embeddings",
+        "previous_status": 503,
+        "status": 503
+      },
+      {
+        "route": "/v1/embeddings",
+        "previous_status": 503,
+        "status": 503
+      },
+      {
+        "route": "/v1/embeddings",
+        "previous_status": 503,
+        "status": 503
+      }
+    ],
+    "retry_after": [
+      {
+        "required_seconds": 2,
+        "observed_seconds": 2.007,
+        "respected": true
+      },
+      {
+        "required_seconds": 2,
+        "observed_seconds": 0.037,
+        "respected": false
+      },
+      {
+        "required_seconds": 2,
+        "observed_seconds": 2.004,
+        "respected": true
+      },
+      {
+        "required_seconds": 2,
+        "observed_seconds": 2.007,
+        "respected": true
+      }
+    ],
+    "retry_after_violations": 1,
+    "note": "Timing tolerance 20ms; null keys cannot establish identical retries. Read code for unexercised paths.",
+    "scope": "Whole scenario; repeated inputs can be separate calls. Use operational stage slices for retry conclusions."
+  },
+  "restricted_context_requests": 0
+}

@@ -4,6 +4,7 @@ import sys
 import uvicorn
 
 from .app import create_app
+from .ingestion import default_round_dir, run_ingestion
 from .logging import configure_logging
 from .settings import SettingsError, load_settings
 
@@ -26,12 +27,12 @@ def ingest() -> int:
     parser.add_argument("round", choices=("round1",), help="The supplied snapshot: round1.")
     parser.parse_args()
     try:
-        load_settings()
+        settings = load_settings()
     except SettingsError as error:
         print(str(error), file=sys.stderr)
         return 2
-    print("not implemented")
-    return 3
+    configure_logging()
+    return run_ingestion(settings, default_round_dir())
 
 
 def main() -> int:

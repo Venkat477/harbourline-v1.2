@@ -12,7 +12,16 @@ class JsonFormatter(logging.Formatter):
             "logger": record.name,
             "event": record.getMessage(),
         }
-        for name in ("doc_id", "count", "duration_ms", "reason"):
+        for name in (
+            "doc_id",
+            "count",
+            "indexed",
+            "unchanged",
+            "skipped",
+            "chunks",
+            "duration_ms",
+            "reason",
+        ):
             value = getattr(record, name, None)
             if isinstance(value, (str, int, float, bool)):
                 fields[name] = value
